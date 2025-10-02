@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dorra Dhibi — Portfolio</title>
+  <meta name="description" content="Interactive portfolio: LCA projects, bio, achievements, and contact." />
+  <meta property="og:title" content="Dorra Dhibi — LCA & Sustainability Portfolio" />
+  <meta property="og:description" content="Interactive portfolio: Life Cycle Assessment projects, bio, achievements, and contact." />
+  <meta property="og:image" content="/preview.jpg" />
+  <meta property="og:url" content="/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0f0c; --panel:#0f1511; --text:#e8f3ea; --muted:#9fb7a6; --brand:#20c05c; --brand-2:#7ce2a8; --chip:#122218; --border:#1b2a21; --shadow:0 10px 30px rgba(0,0,0,.28); --radius:14px; }
+    :root.light { --bg:#f6fbf8; --panel:#fff; --text:#0b0f0c; --muted:#4d5a52; --brand:#0e9f4a; --brand-2:#41d48a; --chip:#e9f7ef; --border:#dfe7e1; --shadow:0 8px 22px rgba(16,24,40,.08); }
+    * { box-sizing:border-box; } html,body{height:100%;} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 20% -5%, rgba(32,192,92,.15), transparent 55%), radial-gradient(900px 600px at 120% 10%, rgba(65,212,138,.14), transparent 45%), var(--bg); color:var(--text); line-height:1.6;}
+    .container{max-width:1100px;margin:0 auto;padding:20px;}
+    .site-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:14px;}
+    .brand{display:flex;gap:12px;align-items:center;}
+    .avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#062010;font-weight:800;box-shadow:var(--shadow);}
+    .subtitle{color:var(--muted);margin-top:-6px;}
+    .actions{display:flex;gap:10px;align-items:center;}
+    .btn{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:var(--radius);cursor:pointer;text-decoration:none;box-shadow:var(--shadow);transition:transform .08s ease;}
+    .btn:hover{transform:translateY(-1px);} .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#062010;border:none;font-weight:700;}
+    .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;margin-top:22px;}
+    .hero-img{width:100%;border-radius:9999px;border:4px solid rgba(32,192,92,.6);box-shadow:0 10px 30px rgba(0,0,0,.28), 0 0 0 6px rgba(32,192,92,.2);background:linear-gradient(120deg, rgba(32,192,92,.15), rgba(65,212,138,.12));aspect-ratio:1/1;object-fit:cover;object-position:50% 20%;}
+    .quick-links{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--chip);color:var(--text);text-decoration:none;font-weight:600;border:1px solid var(--border);}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .card{border:1px solid var(--border);background:var(--panel);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease, box-shadow .12s ease;}
+    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);} .card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(120deg, rgba(32,192,92,.15), rgba(65,212,138,.12));}}
+    .card .content{padding:12px;display:grid;gap:6px;} .card .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;}
+    .card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;} .card .tags .badge{font-size:.8rem;padding:4px 8px;border:1px solid var(--border);border-radius:999px;}
+    .site-footer{border-top:1px solid var(--border);margin-top:40px;color:var(--muted);}
+
+    /* Title entrance animation */
+    @keyframes titlePop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); filter: blur(2px); }
+      60% { opacity: 1; transform: translateY(0) scale(1.005); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #intro-title { animation: titlePop .9s cubic-bezier(.2,.7,.2,1) both; }
+
+    @media (max-width:900px){.hero{grid-template-columns:1fr;} .project-grid{grid-template-columns:1fr 1fr;}}
+    @media (max-width:600px){.project-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <header class="site-header container">
+    <div class="brand">
+      <div class="avatar" aria-hidden="true">DD</div>
+      <div>
+        <h1 id="site-title">Dorra Dhibi</h1>
+        <p class="subtitle">Industrial Biology Engineer • LCA & Sustainability</p>
+      </div>
+    </div>
+    <nav class="actions">
+      <a href="#contact" class="btn primary">Contact</a>
+      <a href="https://drive.google.com/file/d/19EGFhN1OkaTM4Yn-C288hKFkHgHsXuqS/view?usp=drive_link" target="_blank" rel="noopener" class="btn">Résumé</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <h2 id="intro-title">I analyze & optimize products through LCA.</h2>
+        <p>Why hire me? Because I take initiative, lead by example, self-learn fast, and leave a positive impact in every project. I'm an Industrial Biology Engineer turning complex environmental challenges into sustainable solutions: from LCAs achieving up to <strong>38% GHG reductions</strong> to delivering training in LCA and inspiring people to embrace sustainability.</p>
+        <div class="quick-links">
+          <a class="chip" href="#skills">Skills</a>
+          <a class="chip" href="#projects">Projects</a>
+          <a class="chip" href="#achievements">Achievements</a>
+        </div>
+      </div>
+      <img class="hero-img" src="preview.jpg" alt="Portrait of Dorra Dhibi" />
+    </section>
+
+    <section id="skills" class="container" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="quick-links">
+        <span class="chip">Aspen Plus</span>
+        <span class="chip">openLCA</span>
+        <span class="chip">LCC</span>
+        <span class="chip">MCDA</span>
+        <span class="chip">Prospective LCA</span>
+        <span class="chip">Comparative LCA</span>
+        <span class="chip">Python</span>
+        <span class="chip">Water treatment</span>
+        <span class="chip">Separation techniques: chromatography</span>
+        <span class="chip">Distillation</span>
+        <span class="chip">Rhizobium culture</span>
+        <span class="chip">Bacterial revival (from glycerol stocks)</span>
+        <span class="chip">Project management</span>
+        <span class="chip">Leadership</span>
+      </div>
+    </section>
+
+    <section id="achievements" class="container" aria-labelledby="achievements-title">
+      <h2 id="achievements-title">Achievements</h2>
+      <div class="project-grid">
+        <article class="card"><div class="content"><div class="meta"><strong>SUSI EE 2024 Participant</strong><span>2024</span></div><p>Selected for SUSI Global Student Leaders Program (1 of 4 out of 1,000 applicants), a U.S. Department of State initiative focused on leadership and economic empowerment.</p></div></article>
+        <article class="card"><div class="content"><div class="meta"><strong>Best Prospective Member & Exceptional Member – JCI INSAT</strong><span>2024</span></div><p>Recognized for outstanding leadership, dedication, and contributions to JCI initiatives.</p></div></article>
+        <article class="card"><div class="content"><div class="meta"><strong>1st Place – Business AI Hackathon</strong><span>2025</span></div><p>Led business plan development and pitching for an AI-driven solution; collaborated with a multidisciplinary team to solve a real-world challenge.</p></div></article>
+        <article class="card"><div class="content"><div class="meta"><strong>1st Place – Debate Competition</strong><span>2025</span></div><p>Constructed persuasive arguments and counterarguments on complex topics; demonstrated strong public speaking, critical thinking, and teamwork skills.</p></div></article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <div class="card" style="padding:16px;">
+        <p><strong>Email:</strong> <a href="mailto:dhibidorra@gmail.com">dhibidorra@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+21650822174">+216 50 822 174</a></p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/dhibi-dorra/" target="_blank" rel="noopener">linkedin.com/in/dhibi-dorra</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <small>© <span id="year"></span> Dorra Dhibi — Green & clean 🌿</small>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
